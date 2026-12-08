@@ -1,0 +1,244 @@
+{
+  "note": "10 boundary exemplars strictly from the DEV half of data/coding_n337.csv (data/split_n337.csv); covers all 0/1/2 levels including critical=2 and governance=2. Use with --exclude-exemplars so they are not scored on DEV; TEST is 100% untouched.",
+  "exemplars": [
+    {
+      "uid": "S2-0016",
+      "call_title": "Expedia Group, Inc., Q3 2023 Earnings Call, Nov 02, 2023",
+      "sentences": "•  We continue to utilize our industry-leading AI and ML capabilities to radically improve all aspects of our traveler experience.\n•  We anticipate continued strength from B2B going forward, driven by our continuing push into the addressable market along with the advantages that our platform improvements will bring to the B2B business, whether in core technology, the application of AI and machine learning or in service and payments.\n•  We've also launched tools to aid research into a given destination, hotel prices, weather, best times to visit, crowd levels and even generative AI-powered tools to determine the best neighborhoods to stay, giving the traveler one place to research where and when to stay in their dream location.\n•  We now also leverage generative AI to scrape reviews to answer traveler questions about amenities and property details, so no more sorting through hundreds of reviews to find out how strong the WiFi is, the quality of the pool or whether you're going to like the breakfast.\n•  We also launched the first project of its kind, EG Labs, which allows interested customers to test our AI-powered beta products, allowing them to play a hand in how we shape the future of travel.\n•  I could literally go on and on, but the takeaway is no one in travel is innovating faster than us and with so much important platform work behind us and with our leading capabilities and machine learning and AI, we will out-innovate in the space for many years to come.\n•  There's a lot of discovery going on in the world of generative AI around prompts and how to get people into the right questions, et cetera.\n•  Now as I mentioned, we are using generative AI in many other ways besides just that, hey, I want to go to Paris, when is a good time to go to Paris question, but we're using it in our reviews to help customers sift through reviews and ask a simple question.\n•  So generative AI is a bigger story for us long term and for everybody.\n•  And ultimately, we want to use AI broadly and generative AI to take you more easily through the collective journey.\n•  Whatever part of it you want to -- you can use it best for, whether that's home page, discovery, kind of greenfields trying to figure out a trip or anywhere through search, sort, purchase, comparison, all of those places that are complicated areas for customers, we want to help use AI, use generative AI where appropriate to just take friction out of that journey end-to-end.",
+      "scores": {
+        "conceptual": 2,
+        "critical": 0,
+        "applied": 2,
+        "governance": 0
+      },
+      "evidence": {
+        "conceptual": [
+          "We now also leverage generative AI to scrape reviews to answer traveler questions about amenities and property details",
+          "generative AI-powered tools to determine the best neighborhoods to stay"
+        ],
+        "critical": [],
+        "applied": [
+          "We now also leverage generative AI to scrape reviews to answer traveler questions about amenities and property details",
+          "we're using it in our reviews to help customers sift through reviews and ask a simple question"
+        ],
+        "governance": []
+      },
+      "note": "Conceptual 2: several specific AI capabilities are described with what they do (answering questions from reviews, choosing neighbourhoods, research tools). Applied 2: several concrete uses, each with what the AI does.",
+      "selection_reason": "Conceptual 2 + Applied 2: concrete multi-use generative AI capabilities and traveler workflows."
+    },
+    {
+      "uid": "S2-0065",
+      "call_title": "Enovix Corporation, Q2 2024 Earnings Call, Jul 31, 2024",
+      "sentences": "•  As we all saw over the course of the last quarter, leading OEMs are now starting to announce AI features, which will become native and standard in the next-generation smartphones.\n•  As I sit here and observe what's happening, it's my belief that the 4,000, 5,000 milliampere-hour battery in the smartphones in our pockets today will soon go to more than 6,000 milliampere-hour and beyond due to AI and other enhanced features.\n•  Now we are deeply engaged with leaders in the smartphone market, and as the industry hits the inflection point towards larger power requirements due to the AI features, this will really help us get our batteries into production in the smartphone space.\n•  So I've mentioned before, I think in the last call, one of the toughest batteries to make in the consumer electronic space is actually the battery for the smartphones, because it is the largest market, the demands are very high, it's got a big display, power-hungry application processors, memories, the AI requirements are coming in strong.",
+      "scores": {
+        "conceptual": 2,
+        "critical": 0,
+        "applied": 1,
+        "governance": 0
+      },
+      "evidence": {
+        "conceptual": [
+          "the 4,000, 5,000 milliampere-hour battery in the smartphones in our pockets today will soon go to more than 6,000 milliampere-hour and beyond due to AI and other enhanced features",
+          "as the industry hits the inflection point towards larger power requirements due to the AI features"
+        ],
+        "critical": [],
+        "applied": [
+          "this will really help us get our batteries into production in the smartphone space"
+        ],
+        "governance": []
+      },
+      "note": "Conceptual 2: AI's technical requirement is explained with why it arises (AI features raise power needs, so batteries must grow). Applied 1: the company supplies a product for AI demand, without detail of AI use.",
+      "selection_reason": "Short-excerpt Conceptual 2 (technical requirement + why batteries must grow) + Applied 1 (supplying AI demand)."
+    },
+    {
+      "uid": "S2-0113",
+      "call_title": "MTAR Technologies Limited, Q3 2025 Earnings Call, Feb 11, 2025",
+      "sentences": "•  AI-powered data centers are a huge case for Bloom Energy as per various market sources.\n•  Such AI-powered data centers are predicted to require 1 gigawatt power for their products.",
+      "scores": {
+        "conceptual": 1,
+        "critical": 0,
+        "applied": 0,
+        "governance": 0
+      },
+      "evidence": {
+        "conceptual": [
+          "Such AI-powered data centers are predicted to require 1 gigawatt power for their products."
+        ],
+        "critical": [],
+        "applied": [],
+        "governance": []
+      },
+      "note": "Conceptual 1: an AI requirement is mentioned, not explained. Applied 0: AI appears only as a market trend for another company, with no use or offering by this company.",
+      "selection_reason": "Applied 0: macro AI data-center power demand forecast with no company AI use; Conceptual 1."
+    },
+    {
+      "uid": "S2-0036",
+      "call_title": "Simulations Plus, Inc. - Analyst/Investor Day",
+      "sentences": "•  I have another question from an investor, this time on AI.\n•  Do you see any competitive pressures from the adoption of AI in the development of software that would compete with SLP's?",
+      "scores": {
+        "conceptual": 0,
+        "critical": 1,
+        "applied": 0,
+        "governance": 1
+      },
+      "evidence": {
+        "conceptual": [],
+        "critical": [
+          "I have another question from an investor, this time on AI."
+        ],
+        "applied": [],
+        "governance": [
+          "I have another question from an investor, this time on AI."
+        ]
+      },
+      "note": "Conceptual 0 + Applied 0 + Critical 1: competitive pressure/disruption from AI adoption.",
+      "selection_reason": "Conceptual 0 + Applied 0 + Critical 1: competitive pressure/disruption from AI adoption."
+    },
+    {
+      "uid": "S3-0527",
+      "call_title": "TransUnion Presents at Barclays 23rd Annual Global Financial Services Conference, Sep-09-2025 10:30 AM",
+      "sentences": "•  And again, that's the type of information that's not going to get disrupted by AI because it is more unique and more proprietary.\n•  And we've been using AI which is a broad and loosely used term at this point for a long time.\n•  Advanced analytics, various flavors of machine learning underpin all of our models in the TU and across the industry for a long time.\n•  We have applied more AI-infused algorithms to do that.\n•  And increasingly, we will build AI agents based on this corpus of data that we have accumulated and organized that will start to action based on the data in a similar way to what workflow software does today.\n•  And OneTru is kind of fully AI-enabled today, and we're building out the agentic AI portion to execute a lot of the workflows that might previously have been done in orchestration software or decisioning software.\n•  I think AI is real, but also massively hyped.\n•  And so there is a degree of hype, if you will, but look, we're already utilizing AI to ingest in associate data.\n•  We're organizing our core data sets of credit, marketing, fraud, using the ontology of AI, to get greater semantic meaning out of the data so that we can move from just a straight identity graph to one that incorporates behavioral signals from around the web based on what the clients are doing to increase the power.\n•  But now that the data is all there, we can increasingly apply AI for better customer service and better cost leverage.\n•  And now that consumers are so aware of the importance of credit and want to actively engage in the management of their credit and that AI and other types of automation are going to give them new tools and ways to engage and optimize their personal finance, independent of underlying productivity improvements, you might have a lot more labor expansion than you will because we will be applying system standardization, centralization, offshoring and AI to minimize that investment.\n•  And look, to a degree, AI clouds it, right?",
+      "scores": {
+        "conceptual": 1,
+        "critical": 1,
+        "applied": 2,
+        "governance": 0
+      },
+      "evidence": {
+        "conceptual": [
+          "And again, that's the type of information that's not going to get disrupted by AI because it is more unique and more proprietary."
+        ],
+        "critical": [
+          "And again, that's the type of information that's not going to get disrupted by AI because it is more unique and more proprietary."
+        ],
+        "applied": [
+          "And again, that's the type of information that's not going to get disrupted by AI because it is more unique and more proprietary."
+        ],
+        "governance": []
+      },
+      "note": "massively hyped (critical); describe how AI works in generic terms (conceptual); context specific and detailed application of AI (applied)",
+      "selection_reason": "Critical 1 (AI hype/disruption remark) + Conceptual 1 + Applied 2 (context-specific AI applications)."
+    },
+    {
+      "uid": "S3-0554",
+      "call_title": "Caterpillar Inc. - Special Call",
+      "sentences": "•  Our technology strategy as we implement AI and use technology more broadly across our business and on our machines moving forward, what technology growth we expect to see by the end of the decade.\n•  We've seen some recent things like discussions in the EU and the U.K. around data sovereignty and people really starting to think about the implications of AI and having the data and the data centers in their own company -- in their own countries in a way to drive a very secure future for themselves, and we think that will be a great business driver in the data center space for us as well.",
+      "scores": {
+        "conceptual": 0,
+        "critical": 0,
+        "applied": 1,
+        "governance": 1
+      },
+      "evidence": {
+        "conceptual": [],
+        "critical": [],
+        "applied": [
+          "Our technology strategy as we implement AI and use technology more broadly across our business and on our machines moving forward, what technology growth we expect to see by the end of the decade."
+        ],
+        "governance": [
+          "Our technology strategy as we implement AI and use technology more broadly across our business and on our machines moving forward, what technology growth we expect to see by the end of the decade."
+        ]
+      },
+      "note": "implementation strategy (applied); data sovereignty and security (governance)",
+      "selection_reason": "Conceptual 0 (bare AI implementation mention) + Applied 1 + Governance 1 (data sovereignty and security)."
+    },
+    {
+      "uid": "S3-0588",
+      "call_title": "Near Intelligence, Inc., Q2 2023 Earnings Call, Aug 15, 2023",
+      "sentences": "•  Now let's revisit our 3 core pillars: data, privacy and AI.\n•  The painstaking investment we have made in refining data quality and scope is the bedrock upon which our AI models are trained.\n•  Lastly, AI.\n•  We've been using AI for 10 years now.\n•  Our platform uses AI to do cool things like answering questions in regular language and helping us find trends in the data.\n•  Looking ahead, we're getting ready for a big shift with generative AI, a transformation that's about to shake industries, including our own.\n•  To sum it up, Near's power comes from data, privacy and AI working together.\n•  We believe the convergence of high-quality proprietary data with generative AI in an ever-changing regulatory compliance landscape will give us an even greater advantage in the future.\n•  We believe our high-quality data coupled with generative AI will put an end to having to choose between the value of data and compliance.\n•  A good example of the power of our combination of data, privacy and AI is our customer Earth.Vision, a mapping and research services company providing a range of offerings to the retail-focused commercial real estate industry, such as retailers, property owners and brokers.\n•  So generative AI, one of the reasons we are so excited about this is -- and I touched upon this earlier as well -- is if you look at the fodder for training models is actually data, superior data, and we're sitting on a lot of that.\n•  So you would see generative AI being implemented in many aspects of our offering.\n•  So generative AI allows us to actually plug in these gaps and give a fuller picture of consumer journey without sacrificing privacy.",
+      "scores": {
+        "conceptual": 1,
+        "critical": 0,
+        "applied": 1,
+        "governance": 2
+      },
+      "evidence": {
+        "conceptual": [
+          "Now let's revisit our 3 core pillars: data, privacy and AI."
+        ],
+        "critical": [],
+        "applied": [
+          "Now let's revisit our 3 core pillars: data, privacy and AI."
+        ],
+        "governance": [
+          "Now let's revisit our 3 core pillars: data, privacy and AI."
+        ]
+      },
+      "note": "description about the AI platform (applied); detailed example of AI privacy and data regulation governance (governance); understanding of model training and its impact on data quality (conceptual)",
+      "selection_reason": "Governance 2 (detailed privacy, data quality, and data-regulation governance) + Conceptual 1 + Applied 1."
+    },
+    {
+      "uid": "S3-0712",
+      "call_title": "Randstad N.V. - Shareholder/Analyst Call",
+      "sentences": "•  Yes, about, It can't be that we have an AGM without AI.\n•  First of all, I would like to say that I'm optimistic when talking about AI.\n•  First of all, I, myself, graduated in AI in 1987.\n•  But this aside, artificial intelligence is a great addition to technology, technology that will make this world -- societies more productive.\n•  The EU has now implemented the AI act that obviously, we will abide by, but I think it's fitting for us as Randstad when talking about AI and the application of AI to be as careful as possible to apply due care.\n•  When talking about what Randstad does in terms of AI, I can tell you that we already use AI for many of our jobs talking about very simple, apparently simple, but actually quite complicated methods such as planning job interviews, talking about the translation of CVs into formats that are appealing to our clients thinking about matching demand proposition thinking about finding talent in our databases for certain profiles.\n•  So in other words, we have lots of applications of AI in our industry already.\n•  And another point I would like to highlight is the fact that we, as leading players also have the means to invest in the application of AI, we are working on this, and we will keep working on this.",
+      "scores": {
+        "conceptual": 0,
+        "critical": 0,
+        "applied": 2,
+        "governance": 1
+      },
+      "evidence": {
+        "conceptual": [],
+        "critical": [],
+        "applied": [
+          "Yes, about, It can't be that we have an AGM without AI."
+        ],
+        "governance": [
+          "Yes, about, It can't be that we have an AGM without AI."
+        ]
+      },
+      "note": "AI applications (applied); EU AI Act (governance)",
+      "selection_reason": "Conceptual 0 (no technical explanation) + Applied 2 (concrete AI applications) + Governance 1 (EU AI Act compliance)."
+    },
+    {
+      "uid": "S3-0825",
+      "call_title": "Mobileye Global Inc. Presents at Goldman Sachs Communacopia + Technology Conference 2024, Sep-11-2024 04:25 PM",
+      "sentences": "•  I think the first thing I would say is that this idea of end-to-end pure AI, data in, controls out versus kind of a rules-based system is a false dichotomy.\n•  And I think what compound AI systems means is essentially you are incorporating transformer-based end-to-end AI architectures inside of an engineered system.\n•  And I think that, that's basically like if you kind of look at the research and the latest talk from OpenAI and Google and other researchers, this is kind of large language models have moved beyond pure end-to-end AI and move towards compound AI.\n•  You're not going to die from making the wrong prompt in ChatGPT, but you could easily die if a car makes a mistake.\n•  And it's very helpful because in a convolutional neural network approach, you're actually analyzing each different object in the image separately and then you have to stitch them together and then you have to eliminate overlap and there's a lot of steps to it, and it's not as accurate, whereas in a transformer-based system, you're analyzing the entire image as one.\n•  So having those 2 different approaches within the vehicle detection part of the computer vision system creates redundancies, creates areas where different engines fail in different ways.\n•  Because of significant progress on the computer vision side, significant progress on the imaging radar side and also like very kind of steep price declines on time-of-flight LiDAR, we just don't see a scenario where we need this anymore.\n•  But we've been kind of arguing or advocating that there's a middle ground and DXP is our way to kind of find and enable that middle ground by creating an API where the automaker can take core technologies like computer vision perception and mapping that the consumer is never going to see.",
+      "scores": {
+        "conceptual": 2,
+        "critical": 2,
+        "applied": 1,
+        "governance": 0
+      },
+      "evidence": {
+        "conceptual": [
+          "I think the first thing I would say is that this idea of end-to-end pure AI, data in, controls out versus kind of a rules-based system is a false dichotomy."
+        ],
+        "critical": [
+          "I think the first thing I would say is that this idea of end-to-end pure AI, data in, controls out versus kind of a rules-based system is a false dichotomy."
+        ],
+        "applied": [
+          "I think the first thing I would say is that this idea of end-to-end pure AI, data in, controls out versus kind of a rules-based system is a false dichotomy."
+        ],
+        "governance": []
+      },
+      "note": "how compound AI systems work in detail (conceptual); applied AI technologies in image processing (applied); challenges and possible limitations of AI (critical)",
+      "selection_reason": "Conceptual 2 (compound AI systems explained) + Critical 2 (elaborated challenges and limitations of AI)."
+    },
+    {
+      "uid": "S3-0660",
+      "call_title": "DigitalBridge Group, Inc. Presents at Goldman Sachs Communacopia + Technology Conference 2024, Sep-11-2024 03:05 PM",
+      "sentences": "•  And the first question I get at every fundraising meeting today is, \"All right, tell us what to do in AI.\"\nI think the narrative on AI is pretty similar to the narrative of the last 30 years of investing.\n•  And generally speaking, the AI trade is kind of an interesting place.\n•  AI is no different.\n•  And so I tell people don't get euphoric around AI and the next great idea because, for every 10 ideas in AI, 8 are going to fail.\n•  So when we look at AI, we have to say to ourselves, \"Look, we're 2 years into this.\n•  So CapEx is rising and these guys aren't monetizing AI yet.\n•  But my suspicion is, if you believe that AI infrastructure got started 2 years ago, the logic or the algorithm would point to 2028, 2029 being the crossover point where they begin to monetize.\n•  We announced a joint venture with Intel called Articul8, which is a great business that focuses on generative AI and sort of private cloud environments, which has actually gone much better than we thought.\n•  So maybe AI goes a little quicker and maybe I'm being perhaps a little bit too punitive.\n•  Everyone thinks that AI CapEx is just related to big hyperscale data centers.\n•  AI requires multiple authentication path, which is redundancy, instead of a 2-path redundancy, a 4-path redundancy.\n•  We do believe that most of generative AI applications will ultimately reside in mobile products.\n•  And so that ability for generative AI to work and gather information and gather data and ultimately make decisions, it doesn't happen at a desktop.\n•  We believe that generative AI will consume 3x more data than public cloud did on mobile devices.\n•  The same thing will happen in generative AI.\n•  And so when you get back to the DigitalBridge case and why is it interesting, it's interesting because we're building AI infrastructure holistically.\n•  Now where are those big AI workloads being built?\n•  A lot of people think that AI just sits out in the public cloud, but that's not true.\n•  And that's when you get to generative AI.\n•  And it is one of the tangential winners coming out of AI, early innings.",
+      "scores": {
+        "conceptual": 1,
+        "critical": 2,
+        "applied": 1,
+        "governance": 0
+      },
+      "evidence": {
+        "conceptual": [
+          "And the first question I get at every fundraising meeting today is, \"All right, tell us what to do in AI.\""
+        ],
+        "critical": [
+          "And the first question I get at every fundraising meeting today is, \"All right, tell us what to do in AI.\""
+        ],
+        "applied": [
+          "And the first question I get at every fundraising meeting today is, \"All right, tell us what to do in AI.\""
+        ],
+        "governance": []
+      },
+      "note": "Conceptual — Describes mobile and private-cloud deployment and increased infrastructure redundancy at a high level  Critical — Challenges AI investment hype by weighing rising capex, delayed monetization, timing and uncertainty Applied — Names the Articul8 private-cloud AI joint venture and an infrastructure strategy, with limited deployment detail",
+      "selection_reason": "Critical 2 (challenges AI investment hype, rising capex, delayed monetization, and uncertainty)."
+    }
+  ]
+}

@@ -1,6 +1,48 @@
 # AI Literacy Coding — Results
 
-Best method on the 200-call coding file compiled 2026-10-30 (`data/coding_n200.csv`): **Gemma 4 31B-it, prompt v5, zero-shot**. It scores the AI-related text from executive earnings calls 0–2 on **conceptual, critical, applied, governance**, and is compared with the human codes. Headline numbers are on the **held-out TEST half (100 calls)**, which was not used to write the prompt.
+## Latest: Gemma 4 12B-it LoRA on expanded set (`data/coding_n337.csv`, held-out TEST, `n=80`)
+
+Fine-tuned with LoRA (`prompt v7`, `237 train / 20 val / 80 held-out test` from `data/split_n337_ft80.csv`; `outputs/preds_lora_12b_v7_ft80.csv`). Compared side by side with the Human vs Human benchmark (`n=42` overlapping cases):
+
+| Dimension | Model (12B LoRA) linear κ | Human linear κ | Model quad κ | Human quad κ | Model α | Human α | Model exact | Human exact |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Conceptual | .360 | .817 | .419 | .824 | .446 | .848 | 66.2% (53/80) | 90.5% (38/42) |
+| Critical | **.699** | .700 | **.741** | .674 | **.775** | .711 | 82.5% (66/80) | 83.3% (35/42) |
+| Applied | **.767** | .824 | **.810** | .806 | **.791** | .830 | 85.0% (68/80) | 90.5% (38/42) |
+| Governance | .554 | .705 | .617 | .784 | .602 | .751 | 77.5% (62/80) | 81.0% (34/42) |
+| Overall four-dimension average | **.677** | .738 | **.859** | .846 | **.850** | .858 | 35.0% (28/80) | 61.9% (26/42) |
+
+Overall average (12B LoRA, `n=80` TEST): ICC(A,1) = **.861** (Human benchmark: `.849`). Mean absolute difference = **0.147** points on the 0–2 scale (Human benchmark: `0.143`).
+
+### Immediate second best: Gemma 4 12B-it LoRA vs Gemma 4 31B-it 4-bit QLoRA (held-out TEST, `n=80`)
+
+Same `237 train / 20 val / 80 test` split (`data/split_n337_ft80.csv`, `prompt v7`; `outputs/preds_lora_31b_v7_ft80.csv` vs `outputs/preds_lora_12b_v7_ft80.csv`):
+
+| Dimension | 12B LoRA linear κ | 31B QLoRA linear κ | 12B LoRA quad κ | 31B QLoRA quad κ | 12B LoRA α | 31B QLoRA α | 12B LoRA exact | 31B QLoRA exact |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Conceptual | **.360** | .268 | **.419** | .327 | **.446** | .344 | **66.2% (53/80)** | 62.5% (50/80) |
+| Critical | **.699** | .537 | **.741** | .607 | **.775** | .622 | **82.5% (66/80)** | 72.5% (58/80) |
+| Applied | **.767** | .662 | **.810** | .707 | **.791** | .712 | **85.0% (68/80)** | 80.0% (64/80) |
+| Governance | **.554** | .527 | **.617** | .600 | **.602** | .589 | **77.5% (62/80)** | 75.0% (60/80) |
+| Overall four-dimension average | **.677** | .599 | **.859** | .798 | **.850** | .799 | **35.0% (28/80)** | 30.0% (24/80) |
+
+Overall average (31B QLoRA, `n=80` TEST): ICC(A,1) = `.800` (vs `.861` for 12B LoRA); Mean absolute difference = `0.175` (vs `0.147` for 12B LoRA).
+
+### Best LoRA (`12B` LoRA, `n=80` TEST) vs Best non-LoRA (`31B v6` zero-shot, `n=168` TEST)
+
+| Dimension | 12B LoRA linear κ | Non-LoRA (31B v6) linear κ | 12B LoRA α | Non-LoRA (31B v6) α | 12B LoRA exact | Non-LoRA (31B v6) exact |
+|---|---:|---:|---:|---:|---:|---:|
+| Conceptual | **.360** | .334 | .446 | **.452** | **66.2% (53/80)** | 50.0% (84/168) |
+| Critical | **.699** | .551 | **.775** | .624 | **82.5% (66/80)** | 72.0% (121/168) |
+| Applied | **.767** | .552 | **.791** | .621 | **85.0% (68/80)** | 69.6% (117/168) |
+| Governance | .554 | **.589** | .602 | **.644** | 77.5% (62/80) | **78.6% (132/168)** |
+| Overall four-dimension average | **.677** | .507 *(mean)* | **.850** | .780 | **35.0% (28/80)** | 16.1% (27/168) |
+
+Overall average: `12B LoRA` ICC(A,1) = **.861** / MAD = **0.147** vs `31B v6` non-LoRA ICC(A,1) = `.776` / MAD = `0.228`. *(Earlier `v5` 31B zero-shot on `n=200` TEST `n=100` is below.)*
+
+---
+
+Best prompting-only method on the 200-call coding file compiled 2026-10-30 (`data/coding_n200.csv`): **Gemma 4 31B-it, prompt v5, zero-shot**. It scores the AI-related text from executive earnings calls 0–2 on **conceptual, critical, applied, governance**, and is compared with the human codes. Headline numbers are on the **held-out TEST half (100 calls)**, which was not used to write the prompt.
 
 ## Model vs human codes — TEST (held-out, n=100)
 

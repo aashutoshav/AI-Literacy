@@ -35,14 +35,20 @@ from src.schema import SCORE_DIMS  # noqa: E402
 from src.validate import _load_preds  # noqa: E402
 
 SETS = {
+    "n337": ("data/coding_n337.csv", "data/split_n337.csv", ["outputs/preds_*_n337.csv"]),
     "n200": ("data/coding_n200.csv", "data/split_n200.csv", ["outputs/preds_*_n200.csv"]),
     "n143": ("data/coding.csv", "data/split_n143.csv", ["outputs/preds_*_n143.csv", "outputs/preds_*_n133.csv"]),
 }
 EXEMPLARS = "configs/fewshot_exemplars_n200dev.json"
+EXEMPLARS_N337 = "configs/fewshot_exemplars_n337dev.json"
 V5_ENS = ["outputs/preds_fix5_zeroshot_12b_n200.csv", "outputs/preds_fix5_zeroshot_31b_n200.csv",
           "outputs/preds_fix5_fewshot_n200dev10_12b_n200.csv"]
 V5_ENS_143 = ["outputs/preds_fix5_zeroshot_12b_n143.csv", "outputs/preds_fix5_zeroshot_31b_n143.csv",
               "outputs/preds_fix5_fewshot_n200dev10_12b_n143.csv"]
+V6_ENS_337 = ["outputs/preds_fix6_zeroshot_12b_n337.csv", "outputs/preds_fix6_zeroshot_31b_n337.csv",
+              "outputs/preds_fix6_fewshot_n337dev10_12b_n337.csv"]
+V7_ENS_337 = ["outputs/preds_fix7_zeroshot_12b_n337.csv", "outputs/preds_fix7_zeroshot_31b_n337.csv",
+              "outputs/preds_fix7_fewshot_n337dev10_12b_n337.csv"]
 
 
 def f3(x):
@@ -74,7 +80,10 @@ def main() -> int:
     os.chdir(ROOT)
     build_ensemble(V5_ENS, "outputs/preds_ens_v5_trio_n200.csv")
     build_ensemble(V5_ENS_143, "outputs/preds_ens_v5_trio_n143.csv")
+    build_ensemble(V6_ENS_337, "outputs/preds_ens_v6_trio_n337.csv")
+    build_ensemble(V7_ENS_337, "outputs/preds_ens_v7_trio_n337.csv")
     ex_uids = {e["uid"] for e in json.load(open(EXEMPLARS))["exemplars"]}
+    ex_uids_337 = {e["uid"] for e in json.load(open(EXEMPLARS_N337))["exemplars"]}
 
     rows = []
     for setname, (codes_p, split_p, globs) in SETS.items():
@@ -88,6 +97,8 @@ def main() -> int:
             m = codes.merge(preds, on="uid", suffixes=("_human", "_model")).dropna()
             if setname == "n200":
                 m = m[~m.uid.isin(ex_uids)]
+            elif setname == "n337":
+                m = m[~m.uid.isin(ex_uids_337)]
             for split in ("test", "dev", "all"):
                 s = m if split == "all" else m[m.split == split]
                 if len(s) < 10:

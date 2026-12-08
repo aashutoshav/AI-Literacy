@@ -261,7 +261,76 @@ Critical: one explicit risk, threat, limitation, or accuracy concern connected t
 Governance: security, privacy, fraud, risk, compliance, access control, or human review connected to AI is at least 1; a passing word with no substance is 0; elaborated controls around AI are 2.
 """
 
-PROMPT_VERSIONS = ("sheet", "v3", "v4", "v5")
+PROMPT_VERSIONS = ("sheet", "v3", "v4", "v5", "v6", "v7")
+
+
+# ---------------------------------------------------------------------------
+# Prompt v6 ("fix6"), behind --prompt-version v6. Built from n337 DEV
+# (n200 DEV misses + 69 new critical/governance-flagged DEV calls & notes).
+# Fixes: (1) removes the skewed 80/16/4 base-rate suppression of critical/gov,
+# (2) tightens conceptual 0-vs-1 (bare "AI platform/product" is 0) and 1-vs-2
+# (short-but-substantive technical explanations are 2), (3) clarifies
+# critical 1 vs 2 and governance 1 vs 2 using DEV coding_notes, (4) tightens
+# applied 0-vs-1 (macro AI demand forecasts alone stay 0), and (5) fixes the
+# few-shot assistant acknowledgment so it matches v6 rather than sheet.
+# ---------------------------------------------------------------------------
+
+_PREAMBLE_V6 = """You are a careful research coder measuring AI literacy in executive earnings-call excerpts. The four dimensions follow AI-literacy constructs in Long and Magerko (2020), Ng et al. (2021), and Carolus et al. (2023).
+
+Score ONLY from the provided AI-related sentences. Do not use outside knowledge about the company, the speaker, or the industry. If evidence for a dimension is missing, score that dimension 0.
+
+Score each dimension independently on the 0-1-2 scale based strictly on what the text demonstrates:
+- Do not default to 1 when the text clearly develops a dimension (assign 2).
+- Do not default to 0 on critical or governance when an explicit risk, limitation, threat, skepticism, or governance/security/privacy/compliance control is stated (assign 1, or 2 if elaborated).
+- Naming AI, praising AI, or calling AI strategic is not a 2 on its own; repeated generic claims are not development.
+"""
+
+DIM_SUMMARY_V6 = {
+    "conceptual": "- conceptual: real AI knowledge shown: bare label/product tag is 0; brief statement of what AI does or needs is 1; explained mechanism, model distinctions, or technical requirements with why they arise is 2.",
+    "critical": "- critical: explicit limitation, risk, threat, accuracy/hallucination issue, skepticism, ROI/capex doubt, or readiness barrier connected to AI (1 for one clear remark; 2 for elaborated appraisal or weighing).",
+    "applied": "- applied: concrete AI use or offering by the company/customers/partners (macro AI trend/demand alone is 0; brief stated use or AI product/platform is 1; multi-use detail, measured outcome, worked path, or workflow integration is 2).",
+    "governance": "- governance: security, privacy, compliance, risk management, guardrails, copyright/IP, data sovereignty, or human oversight connected to AI (1 for brief mention; 2 for named body/role or detailed controls).",
+}
+
+DIM_RUBRIC_V6 = {
+    "conceptual": """conceptual:
+- 0 = AI is only named as a label, product/platform tag, or buzzword ("our AI platform", "AI applications", "AI solution", "AI tech") with NO explanation of what the AI is, how it works, or what technical capability/requirement it has.
+- 1 = brief real AI content: states in brief/general terms what an AI capability, model, or tool does (e.g., "AI interprets user queries", "AI summarizes calls") or states a technical/data/compute requirement (e.g., "need for edge compute") without explaining how it works or why the requirement arises.
+- 2 = specific AI content explained or developed: how a model or system works (e.g., learning from data vs hand-coding, training/fine-tuning/serving, compound AI, small vs large models, generative vs predictive); what particular AI systems do concretely (inputs, outputs, tasks) across capabilities; or AI's technical requirements WITH why they arise (e.g., AI data centers requiring continuous power, larger batteries for on-device AI, or data cleaning before models are reliable). Even a 3-4 sentence excerpt is 2 if it explains how a system works or why a technical requirement arises.
+""" + _TECH_REQ_NOTE,
+    "applied": """applied:
+- 0 = no actual use or offering of AI by the company, its customers, or partners: AI appears only as a general industry trend, a macro demand forecast ("AI data centers will require 1 GW of power"), or an unanswered analyst question.
+- 1 = a stated AI use, tool, product, platform, rollout, or implementation strategy without rich operational detail (e.g., "we launched an AI product", "reputation management tools", or supplying AI-specific components directly for AI systems).
+- 2 = concrete AI in action in at least one of these ways: two or more distinct uses with what the AI does in each; a measured outcome tied to the AI use (users, % time/cost saved, acceptance rate); a worked path from input to AI output to how people use it; or specific deployment integrated across workflows or functions. A bare list of product names stays 1.""",
+    "critical": """critical:
+- 0 = no limitation, risk, threat, doubt, or barrier connected to AI. Describing, using, deploying, or praising AI is not critical. Neutral prerequisites ("AI needs data") stay 0 unless framed as a readiness barrier or constraint.
+- 1 = at least one explicit remark that AI carries a risk, threat, limitation, hallucination or accuracy problem, data/readiness barrier, competitive pressure or disruption from AI (even in an analyst question), skepticism/hype concern ("massively hyped", "need to be careful around AI"), or early-stage monetization/ROI pressure. One clear remark is enough; read long excerpts all the way through.
+- 2 = a sustained or elaborated critical appraisal: weighs AI capabilities against concrete limitations/risks (e.g., hallucinations and district readiness), challenges AI investment hype with rising capex / delayed monetization / uncertainty, explains why a lower-risk starting point or human judgment is required, or develops multiple connected AI challenges/limitations with reasoning or evidence.""",
+    "governance": """governance:
+- 0 = no governance, security, privacy, compliance, risk-management, guardrail, copyright/IP, or human-oversight control connected to AI.
+- 1 = a brief mention of an AI-connected governance control, policy, or concern: security, data privacy/sovereignty, model risk management, guardrails, compliance/EU AI Act, copyright/IP respect, digital identity protection, clean/trusted data foundation for AI, or human oversight/review (including an AI product whose purpose is security, fraud prevention, or compliance) — even if implementation is not detailed.
+- 2 = elaborated AI governance: names a specific governance body/role/program with its responsibilities (e.g., Office of Ethical and Humane Use), or details concrete technical/organizational controls around AI (e.g., enforcing retrieval permissions and filtering model inputs/outputs, detailed privacy/data-regulation governance, or a specific multi-step guardrail process).""",
+}
+
+SYSTEM_PROMPT_V6 = (
+    _PREAMBLE_V6
+    + "\nDimensions:\n"
+    + "\n".join(DIM_SUMMARY_V6[d] for d in ("conceptual", "critical", "applied", "governance"))
+    + "\n\n"
+    + "\n\n".join(DIM_RUBRIC_V6[d] for d in ("conceptual", "applied", "critical", "governance"))
+    + "\n\n"
+    + _OUTPUT_RULES
+)
+
+FEWSHOT_HEADER_V6 = """Below are worked examples of correct coding. Match the human coding sheet.
+Conceptual: a bare AI label/product tag is 0; brief real AI content is 1; explained mechanisms, model distinctions, or technical requirements with why they arise is 2.
+Applied: macro AI trend/demand alone is 0; a brief stated use or AI product/platform is 1; multi-use detail, a measured outcome, a worked path, or workflow integration is 2.
+Critical: one explicit risk, threat, limitation, hype/monetization skepticism, or readiness barrier is 1; an elaborated appraisal or weighing of risks/constraints is 2; neutral prerequisites are 0.
+Governance: security, privacy/sovereignty, compliance/EU AI Act, guardrails, model risk management, copyright/IP, or human oversight connected to AI is 1; a named governance body/role or detailed controls is 2; passing buzzwords are 0.
+"""
+
+_FEWSHOT_ACK_DEFAULT = "Understood. I will score only from the given sentences and match the coding sheet. Missing evidence is 0. Between 1 and 2 I assign 1. Conceptual 1 is any real AI content and does not require a mechanism; conceptual 0 is pure hype only. Applied 2 requires depth, scale, integration, or a measured outcome; a stated use or deployment is 1. Critical and governance stay 0 unless the text evaluates or governs the AI system itself. I return JSON with evidence quotes copied from the text."
+_FEWSHOT_ACK_V6 = "Understood. I will score each dimension independently from the given sentences and match the coding sheet. Bare AI labels/product tags without explanation are conceptual 0; explained mechanisms or technical requirements with reasons are conceptual 2 even in short excerpts. Macro AI demand alone is applied 0. Any explicit AI risk, limitation, hype/ROI skepticism, or barrier is critical 1 (or 2 if elaborated/weighed). Any AI-connected security, privacy, compliance, guardrail, IP, or human-oversight control is governance 1 (or 2 if a named body or detailed controls). I return JSON with verbatim evidence quotes."
 
 
 def system_prompt_for(version: str = "sheet") -> str:
@@ -271,7 +340,61 @@ def system_prompt_for(version: str = "sheet") -> str:
         return SYSTEM_PROMPT_V4
     if version == "v5":
         return SYSTEM_PROMPT_V5
+    if version == "v6":
+        return SYSTEM_PROMPT_V6
+    if version == "v7":
+        return SYSTEM_PROMPT_V7
     return SYSTEM_PROMPT
+
+
+# ---------------------------------------------------------------------------
+# Prompt v7 ("fix7"), behind --prompt-version v7. Keeps v6's critical and
+# governance rules (which fixed 0/2 suppression on n337 DEV) and v6's applied=0
+# macro-demand rule, while restoring v5's conceptual 0-vs-1 boundary (fixing
+# the 44 human-1 -> model-0 errors in v6) and tightening applied 1-vs-2.
+# ---------------------------------------------------------------------------
+
+_PREAMBLE_V7 = _PREAMBLE_V6
+
+DIM_SUMMARY_V7 = {
+    "conceptual": DIM_SUMMARY_V5["conceptual"],
+    "critical": DIM_SUMMARY_V6["critical"],
+    "applied": DIM_SUMMARY_V5["applied"],
+    "governance": DIM_SUMMARY_V6["governance"],
+}
+
+DIM_RUBRIC_V7 = {
+    "conceptual": """conceptual:
+- 0 = AI is only named: inside an analyst question with no answer about AI, as a passing buzzword, or as a bare label with nothing said about what the AI is, does, or needs. This score is uncommon (~12% of calls).
+- 1 = brief real AI content: a capability, product, model, tool, or data or hardware requirement, mentioned without technical depth; AI described as a market driver or source of demand ("demand from AI data centers"); or a short list of AI product/capability names.
+- 2 = specific AI content explained or developed: how a model or system works (e.g., learning from data vs hand-coding, training/fine-tuning/serving, compound AI, small vs large models, generative vs predictive); what particular AI systems do concretely (inputs, outputs, tasks) across capabilities; or AI's technical requirements WITH why they arise (e.g., AI data centers requiring continuous power, larger batteries for on-device AI, or data cleaning before models are reliable). Even a 3-4 sentence excerpt is 2 if it explains how a system works or why a technical requirement arises.
+""" + _TECH_REQ_NOTE,
+    "applied": """applied:
+- 0 = no actual use or offering of AI by the company, its customers, or partners: AI appears only as a general industry trend, a macro demand forecast ("AI data centers will require 1 GW of power"), or an unanswered analyst question.
+- 1 = a stated AI use, tool, product, platform, rollout, or implementation strategy without rich operational detail (e.g., "we use AI in our workflows", one named AI product with its function, or supplying AI-specific products/components directly for AI systems).
+- 2 = concrete AI in action in at least one of these ways: two or more distinct uses with what the AI does in each; a measured outcome tied to the AI use (users, % time/cost saved, acceptance rate); a worked path from input to AI output to how people use it; or specific deployment at scale or integrated across functions or products, described specifically. A bare list of product names, or "AI across the business" with no specific use, stays 1.""",
+    "critical": DIM_RUBRIC_V6["critical"],
+    "governance": DIM_RUBRIC_V6["governance"],
+}
+
+SYSTEM_PROMPT_V7 = (
+    _PREAMBLE_V7
+    + "\nDimensions:\n"
+    + "\n".join(DIM_SUMMARY_V7[d] for d in ("conceptual", "critical", "applied", "governance"))
+    + "\n\n"
+    + "\n\n".join(DIM_RUBRIC_V7[d] for d in ("conceptual", "applied", "critical", "governance"))
+    + "\n\n"
+    + _OUTPUT_RULES
+)
+
+FEWSHOT_HEADER_V7 = """Below are worked examples of correct coding. Match the human coding sheet.
+Conceptual: a passing buzzword or unanswered question is 0; brief real AI content (a capability, product, model, tool, or requirement) is 1; explained mechanisms, model distinctions, or technical requirements with why they arise is 2.
+Applied: macro AI trend/demand alone is 0; a brief stated use or AI product/platform is 1; multi-use detail, a measured outcome, a worked path, or specific workflow integration is 2.
+Critical: one explicit risk, threat, limitation, hype/monetization skepticism, or readiness barrier is 1; an elaborated appraisal or weighing of risks/constraints is 2; neutral prerequisites are 0.
+Governance: security, privacy/sovereignty, compliance/EU AI Act, guardrails, model risk management, copyright/IP, or human oversight connected to AI is 1; a named governance body/role or detailed controls is 2; passing buzzwords are 0.
+"""
+
+_FEWSHOT_ACK_V7 = "Understood. I will score each dimension independently from the given sentences and match the coding sheet. Conceptual 1 covers any real AI capability, product, model, or requirement (0 only for passing buzzwords or unanswered questions); conceptual 2 is for explained mechanisms or technical requirements with reasons. Macro AI demand alone is applied 0; bare product lists stay applied 1. Any explicit AI risk, limitation, hype/ROI skepticism, or barrier is critical 1 (or 2 if elaborated/weighed). Any AI-connected security, privacy, compliance, guardrail, IP, or human-oversight control is governance 1 (or 2 if a named body or detailed controls). I return JSON with verbatim evidence quotes."
 
 
 def _meta_field(ex: dict[str, Any], key: str, *fallbacks: str) -> str:
@@ -317,11 +440,11 @@ def build_messages(
     messages: list[dict[str, str]] = [{"role": "system", "content": system_prompt_for(prompt_version)}]
 
     if exemplars:
-        messages.append({"role": "user", "content": {"v3": FEWSHOT_HEADER_V3, "v4": FEWSHOT_HEADER_V4, "v5": FEWSHOT_HEADER_V5}.get(prompt_version, FEWSHOT_HEADER)})
+        messages.append({"role": "user", "content": {"v3": FEWSHOT_HEADER_V3, "v4": FEWSHOT_HEADER_V4, "v5": FEWSHOT_HEADER_V5, "v6": FEWSHOT_HEADER_V6, "v7": FEWSHOT_HEADER_V7}.get(prompt_version, FEWSHOT_HEADER)})
         messages.append(
             {
                 "role": "assistant",
-                "content": "Understood. I will score only from the given sentences and match the coding sheet. Missing evidence is 0. Between 1 and 2 I assign 1. Conceptual 1 is any real AI content and does not require a mechanism; conceptual 0 is pure hype only. Applied 2 requires depth, scale, integration, or a measured outcome; a stated use or deployment is 1. Critical and governance stay 0 unless the text evaluates or governs the AI system itself. I return JSON with evidence quotes copied from the text.",
+                "content": {"v6": _FEWSHOT_ACK_V6, "v7": _FEWSHOT_ACK_V7}.get(prompt_version, _FEWSHOT_ACK_DEFAULT),
             }
         )
         for ex in exemplars:
@@ -396,11 +519,11 @@ Return JSON with this exact shape:
 def perdim_system_prompt(dim: str, prompt_version: str = "sheet") -> str:
     if dim not in DIM_RUBRIC:
         raise KeyError(f"unknown dimension {dim!r}")
-    v3 = prompt_version in ("v3", "v4", "v5")
-    summ = {"v3": DIM_SUMMARY_V3, "v4": DIM_SUMMARY_V4, "v5": DIM_SUMMARY_V5}.get(prompt_version, DIM_SUMMARY)
-    rubr = {"v3": DIM_RUBRIC_V3, "v4": DIM_RUBRIC_V4, "v5": DIM_RUBRIC_V5}.get(prompt_version, DIM_RUBRIC)
+    v3 = prompt_version in ("v3", "v4", "v5", "v6", "v7")
+    summ = {"v3": DIM_SUMMARY_V3, "v4": DIM_SUMMARY_V4, "v5": DIM_SUMMARY_V5, "v6": DIM_SUMMARY_V6, "v7": DIM_SUMMARY_V7}.get(prompt_version, DIM_SUMMARY)
+    rubr = {"v3": DIM_RUBRIC_V3, "v4": DIM_RUBRIC_V4, "v5": DIM_RUBRIC_V5, "v6": DIM_RUBRIC_V6, "v7": DIM_RUBRIC_V7}.get(prompt_version, DIM_RUBRIC)
     parts = [
-        {"v5": _PREAMBLE_V5}.get(prompt_version, _PREAMBLE_V3 if v3 else _PREAMBLE),
+        {"v5": _PREAMBLE_V5, "v6": _PREAMBLE_V6, "v7": _PREAMBLE_V7}.get(prompt_version, _PREAMBLE_V3 if v3 else _PREAMBLE),
         f"\nYou are scoring ONE dimension only: {dim}. Ignore the other AI-literacy dimensions.\n",
         summ[dim],
         "",
