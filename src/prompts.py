@@ -261,7 +261,7 @@ Critical: one explicit risk, threat, limitation, or accuracy concern connected t
 Governance: security, privacy, fraud, risk, compliance, access control, or human review connected to AI is at least 1; a passing word with no substance is 0; elaborated controls around AI are 2.
 """
 
-PROMPT_VERSIONS = ("sheet", "v3", "v4", "v5", "v6", "v7")
+PROMPT_VERSIONS = ("sheet", "v3", "v4", "v5", "v6", "v7", "v8")
 
 
 # ---------------------------------------------------------------------------
@@ -344,6 +344,8 @@ def system_prompt_for(version: str = "sheet") -> str:
         return SYSTEM_PROMPT_V6
     if version == "v7":
         return SYSTEM_PROMPT_V7
+    if version == "v8":
+        return SYSTEM_PROMPT_V8
     return SYSTEM_PROMPT
 
 
@@ -397,6 +399,46 @@ Governance: security, privacy/sovereignty, compliance/EU AI Act, guardrails, mod
 _FEWSHOT_ACK_V7 = "Understood. I will score each dimension independently from the given sentences and match the coding sheet. Conceptual 1 covers any real AI capability, product, model, or requirement (0 only for passing buzzwords or unanswered questions); conceptual 2 is for explained mechanisms or technical requirements with reasons. Macro AI demand alone is applied 0; bare product lists stay applied 1. Any explicit AI risk, limitation, hype/ROI skepticism, or barrier is critical 1 (or 2 if elaborated/weighed). Any AI-connected security, privacy, compliance, guardrail, IP, or human-oversight control is governance 1 (or 2 if a named body or detailed controls). I return JSON with verbatim evidence quotes."
 
 
+# ---------------------------------------------------------------------------
+# Prompt v8 ("fix8"), behind --prompt-version v8. Incorporates the team's
+# Dec-8 Conceptual calibration rules:
+#   - Minimal / <=2 AI-related sentences: require operational evidence for 1
+#     (what data it processes and what it does); bare model/adoption/intended-use
+#     mentions stay 0.
+#   - 7+ AI-related sentences: be willing to assign 2 when substantive
+#     explanation of how AI models/systems work is provided.
+# ---------------------------------------------------------------------------
+
+_PREAMBLE_V8 = _PREAMBLE_V7
+
+DIM_SUMMARY_V8 = {
+    **DIM_SUMMARY_V7,
+    "conceptual": "- conceptual: operational AI understanding shown: bare model name, adoption mention, or intended use without operational detail is 0; describing how a specific AI system operates (what data it processes and what it does) is 1; substantive explanation of how AI models/systems work (especially in 7+ sentence excerpts) is 2.",
+}
+
+DIM_RUBRIC_V8 = {
+    **DIM_RUBRIC_V7,
+    "conceptual": """conceptual:
+- 0 = the excerpt only names an AI model, mentions AI adoption/investment, or states an intended use, without describing how a specific AI system operates (or appears only inside an unanswered analyst question / passing buzzword). Especially in short (1-2 sentence) excerpts, require operational evidence for a 1.
+- 1 = operational evidence of AI: describes how a specific AI system operates—such as what data it processes and what it does with those data—or states concrete AI capabilities/technical requirements in brief form without deep explanation.
+- 2 = substantive explanation of how AI models or systems work: how a model/system works (learning from data vs hand-coding, training/fine-tuning/serving, compound AI, small vs large models, generative vs predictive), concrete inputs/outputs/tasks across capabilities, or technical requirements WITH why they arise. In longer excerpts (7 or more AI-related sentences), assign 2 when the text provides a substantive explanation of how AI models or systems work.
+""" + _TECH_REQ_NOTE,
+}
+
+SYSTEM_PROMPT_V8 = (
+    _PREAMBLE_V8
+    + "\nDimensions:\n"
+    + "\n".join(DIM_SUMMARY_V8[d] for d in ("conceptual", "critical", "applied", "governance"))
+    + "\n\n"
+    + "\n\n".join(DIM_RUBRIC_V8[d] for d in ("conceptual", "applied", "critical", "governance"))
+    + "\n\n"
+    + _OUTPUT_RULES
+)
+
+FEWSHOT_HEADER_V8 = FEWSHOT_HEADER_V7
+_FEWSHOT_ACK_V8 = _FEWSHOT_ACK_V7
+
+
 def _meta_field(ex: dict[str, Any], key: str, *fallbacks: str) -> str:
     """Return a metadata string, or the first non-empty fallback (e.g. call_title)."""
     for k in (key, *fallbacks):
@@ -440,11 +482,11 @@ def build_messages(
     messages: list[dict[str, str]] = [{"role": "system", "content": system_prompt_for(prompt_version)}]
 
     if exemplars:
-        messages.append({"role": "user", "content": {"v3": FEWSHOT_HEADER_V3, "v4": FEWSHOT_HEADER_V4, "v5": FEWSHOT_HEADER_V5, "v6": FEWSHOT_HEADER_V6, "v7": FEWSHOT_HEADER_V7}.get(prompt_version, FEWSHOT_HEADER)})
+        messages.append({"role": "user", "content": {"v3": FEWSHOT_HEADER_V3, "v4": FEWSHOT_HEADER_V4, "v5": FEWSHOT_HEADER_V5, "v6": FEWSHOT_HEADER_V6, "v7": FEWSHOT_HEADER_V7, "v8": FEWSHOT_HEADER_V8}.get(prompt_version, FEWSHOT_HEADER)})
         messages.append(
             {
                 "role": "assistant",
-                "content": {"v6": _FEWSHOT_ACK_V6, "v7": _FEWSHOT_ACK_V7}.get(prompt_version, _FEWSHOT_ACK_DEFAULT),
+                "content": {"v6": _FEWSHOT_ACK_V6, "v7": _FEWSHOT_ACK_V7, "v8": _FEWSHOT_ACK_V8}.get(prompt_version, _FEWSHOT_ACK_DEFAULT),
             }
         )
         for ex in exemplars:
@@ -519,11 +561,11 @@ Return JSON with this exact shape:
 def perdim_system_prompt(dim: str, prompt_version: str = "sheet") -> str:
     if dim not in DIM_RUBRIC:
         raise KeyError(f"unknown dimension {dim!r}")
-    v3 = prompt_version in ("v3", "v4", "v5", "v6", "v7")
-    summ = {"v3": DIM_SUMMARY_V3, "v4": DIM_SUMMARY_V4, "v5": DIM_SUMMARY_V5, "v6": DIM_SUMMARY_V6, "v7": DIM_SUMMARY_V7}.get(prompt_version, DIM_SUMMARY)
-    rubr = {"v3": DIM_RUBRIC_V3, "v4": DIM_RUBRIC_V4, "v5": DIM_RUBRIC_V5, "v6": DIM_RUBRIC_V6, "v7": DIM_RUBRIC_V7}.get(prompt_version, DIM_RUBRIC)
+    v3 = prompt_version in ("v3", "v4", "v5", "v6", "v7", "v8")
+    summ = {"v3": DIM_SUMMARY_V3, "v4": DIM_SUMMARY_V4, "v5": DIM_SUMMARY_V5, "v6": DIM_SUMMARY_V6, "v7": DIM_SUMMARY_V7, "v8": DIM_SUMMARY_V8}.get(prompt_version, DIM_SUMMARY)
+    rubr = {"v3": DIM_RUBRIC_V3, "v4": DIM_RUBRIC_V4, "v5": DIM_RUBRIC_V5, "v6": DIM_RUBRIC_V6, "v7": DIM_RUBRIC_V7, "v8": DIM_RUBRIC_V8}.get(prompt_version, DIM_RUBRIC)
     parts = [
-        {"v5": _PREAMBLE_V5, "v6": _PREAMBLE_V6, "v7": _PREAMBLE_V7}.get(prompt_version, _PREAMBLE_V3 if v3 else _PREAMBLE),
+        {"v5": _PREAMBLE_V5, "v6": _PREAMBLE_V6, "v7": _PREAMBLE_V7, "v8": _PREAMBLE_V8}.get(prompt_version, _PREAMBLE_V3 if v3 else _PREAMBLE),
         f"\nYou are scoring ONE dimension only: {dim}. Ignore the other AI-literacy dimensions.\n",
         summ[dim],
         "",

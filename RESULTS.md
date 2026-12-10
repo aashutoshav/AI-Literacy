@@ -1,18 +1,18 @@
 # AI Literacy Coding — Results
 
-## Latest: Gemma 4 12B-it LoRA on expanded set (`data/coding_n337.csv`, held-out TEST, `n=80`)
+## Latest: Gemma 4 12B-it LoRA + 5-fold Conceptual (`v8`) on expanded set (`data/coding_n337.csv`, held-out TEST, `n=80`)
 
-Fine-tuned with LoRA (`prompt v7`, `237 train / 20 val / 80 held-out test` from `data/split_n337_ft80.csv`; `outputs/preds_lora_12b_v7_ft80.csv`). Compared side by side with the Human vs Human benchmark (`n=42` overlapping cases):
+Best overall pipeline on `data/coding_n337.csv` (`257 train+val / 80 held-out test` from `data/split_n337_ft80.csv`): **Gemma 4 12B-it LoRA** (`prompt v7`, `outputs/preds_lora_12b_v7_ft80.csv`) for Critical, Applied, and Governance, paired with the **5-fold CV `12B` LoRA ordinal classifier** (`prompt v8`, `outputs/preds_cls_conc_12b_v8_p85_5f.csv`) for Conceptual. Compared side by side with the Human vs Human benchmark (`n=42` overlapping cases):
 
-| Dimension | Model (12B LoRA) linear κ | Human linear κ | Model quad κ | Human quad κ | Model α | Human α | Model exact | Human exact |
+| Dimension | Model linear κ | Human linear κ | Model quad κ | Human quad κ | Model α | Human α | Model exact | Human exact |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Conceptual | .360 | .817 | .419 | .824 | .446 | .848 | 66.2% (53/80) | 90.5% (38/42) |
-| Critical | **.699** | .700 | **.741** | .674 | **.775** | .711 | 82.5% (66/80) | 83.3% (35/42) |
-| Applied | **.767** | .824 | **.810** | .806 | **.791** | .830 | 85.0% (68/80) | 90.5% (38/42) |
-| Governance | .554 | .705 | .617 | .784 | .602 | .751 | 77.5% (62/80) | 81.0% (34/42) |
-| Overall four-dimension average | **.677** | .738 | **.859** | .846 | **.850** | .858 | 35.0% (28/80) | 61.9% (26/42) |
+| Conceptual *(v8 5-fold)* | .479 | .817 | .538 | .824 | .576 | .848 | 71.2% (57/80) | 90.5% (38/42) |
+| Critical *(12B LoRA)* | **.699** | .700 | **.741** | .674 | **.775** | .711 | 82.5% (66/80) | 83.3% (35/42) |
+| Applied *(12B LoRA)* | **.767** | .824 | **.810** | .806 | **.791** | .830 | 85.0% (68/80) | 90.5% (38/42) |
+| Governance *(12B LoRA)* | .554 | .705 | .617 | .784 | .602 | .751 | 77.5% (62/80) | 81.0% (34/42) |
+| Overall four-dimension average | **.682** | .738 | **.853** | .846 | **.852** | .858 | 38.8% (31/80) | 61.9% (26/42) |
 
-Overall average (12B LoRA, `n=80` TEST): ICC(A,1) = **.861** (Human benchmark: `.849`). Mean absolute difference = **0.147** points on the 0–2 scale (Human benchmark: `0.143`).
+Overall average (`n=80` TEST): ICC(A,1) = **.855** (Human benchmark: `.849`). Mean absolute difference = **0.147** points on the 0–2 scale (Human benchmark: `0.143`). *(Standalone `12B` LoRA without 5-fold Conceptual: Conceptual α = `.446`, Overall α = `.850`, ICC = `.861`, Joint = `35.0%`, MAD = `0.147`.)*
 
 ### Immediate second best: Gemma 4 12B-it LoRA vs Gemma 4 31B-it 4-bit QLoRA (held-out TEST, `n=80`)
 
